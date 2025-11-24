@@ -1,0 +1,423 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: Cat;
+    src: url(../Fonts/CuteMeow-51Pra.otf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: CatImage;
+    src: url(../Fonts/CatSilhouettes-mL3m.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: InterSemi;
+    src: url(../Fonts/Inter_18pt-SemiBold.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url(../Fonts/Inter_18pt-Medium.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url(../Fonts/Roboto_SemiCondensed-Black.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Hellblade;
+    src: url("../Fonts/Sell\ Your\ Soul.ttf");
+}
+
+body{
+    font-family: Roboto;
+    background-color: azure;
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12vh;
+    background-color: transparent;
+    color: snow;
+    font-family: InterSemi;
+    opacity: 1;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    z-index: 1000;
+}
+
+/* Když chceš černé pozadí při scrollu, použij class="navScroll" */
+.navScroll {
+    background-color: #080808;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.navScroll.transparent {
+  background-color: rgba(0,0,0,0); /* nebo 'transparent' */
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+
+header h2 {
+    font-family: Cat;
+    font-size: 65px;
+    padding: 30px;
+}
+
+header h2 .hightlights{
+    font-family: CatImage;
+    font-size: 56px;
+}
+
+header h2 a {
+    text-decoration: none;
+    color: white;
+    transition: color 0.35s linear;
+}
+
+header h2 a:hover {
+    color: #1E90FF;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 5px 20px 0 20px;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+header nav ul li {
+    position: relative;
+}
+
+header nav ul li a {
+    font-size: 25px;
+    text-decoration: none;
+    color: white;
+    transition: color 0.45s ease-in-out;
+    padding: 5px;
+    display: block;
+}
+
+header nav ul li a:hover {
+    color: #1E90FF;
+}
+
+header nav ul li a.transparentName:hover {
+    color: #1E90FF;
+}
+
+/* Submenu */
+header nav ul li ul.subMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: auto;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    background-color: #0d0d0d;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.9s linear;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+header nav ul li ul.subMenu.transparent2 {
+  background-color: rgba(0,0,0,0); 
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  border: 3px solid white;
+}
+
+header nav ul li:hover ul.subMenu {
+    visibility: visible;
+    opacity: 1;
+}
+
+header nav ul li ul.subMenu li a {
+    display: block;
+    padding: 1px 15px;
+    line-height: 1.4;     
+    text-decoration: none;
+    color: white;
+}
+
+header nav ul li ul.subMenu li:first-of-type a{
+    padding-top: 10px;
+}
+
+header nav ul li ul.subMenu li:last-of-type a{
+    padding-bottom: 10px;
+}
+
+header nav ul li ul.subMenu li a:hover {
+    color: #1E90FF;
+}
+
+main .container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background-image: url("../Img/wallpapersden.com_hellblade-senuas-sacrifice-video-game_2560x1080.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 0;
+}
+
+main .container::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgb(0, 0, 0, 0.50);
+    background-position: center;
+    background-size: cover;
+    z-index: 1;
+}
+
+main .container h1{
+    font-family: InterSemi;
+    font-size: 100px;
+    color: snow;
+    text-align: center;
+    padding-top: 100px;
+    padding-right: 600px;
+    z-index: 2;
+}
+
+main .containerZero{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+    height: 80vh;
+    padding: 150px 100px;
+    overflow: hidden;
+}
+
+main .containerZero .text{
+    padding-right: 60px;
+}
+
+main .containerZero .text h2{
+    font-size: 50px;
+    font-family: InterSemi;
+    padding-bottom: 10px;
+}
+
+main .containerZero a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.45s ease-in-out;
+}
+
+main .containerZero a:hover{
+    color: #000058;
+}
+
+main .containerZero .text a p{
+    font-family: Roboto;
+    font-size: 22px;
+    padding-bottom: 5px;
+}
+
+main .containerZero .text p{
+    font-family: Roboto;
+    font-size: 22px;
+    padding-bottom: 5px;
+}
+
+main .containerZero .img{
+    background-image: url("../Img/thumb-1920-686704.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 1400px;
+    height: 500px;
+    background-attachment: fixed;
+    padding-left: 200px;
+
+}
+
+main .container6{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+    height: 55vh;
+    padding:  50px;
+    overflow: hidden;
+    background-color: #0d0d0d;
+    color: snow;
+}
+
+main .container6 .text{
+    padding-right: 100px;
+}
+
+main .container6 .text2{
+    padding-left: 100px;
+    padding-right: 100px;
+    border-left: 2px solid white;
+    border-right: 2px solid white;
+}
+
+main .container6 .text3{
+    padding-left: 100px;
+}
+
+main .container6 .text a,
+main .container6 .text2 a,
+main .container6 .text3 a{
+    font-family: InterSemi;
+    text-align: center;
+    text-decoration: none;
+    color: snow;
+    transition: color 0.45s ease-in-out;
+}
+
+main .container6 .text a h2,
+main .container6 .text2 a h2,
+main .container6 .text3 a h2{
+    font-size: 40px;
+    padding-bottom: 10px;
+}
+
+main .container6 .text a:hover,
+main .container6 .text2 a:hover,
+main .container6 .text3 a:hover{
+    color: #1E90FF;
+}
+
+main .container6 .text p,
+main .container6 .text2 p,
+main .container6 .text3 p{
+    font-size: 20px;
+    padding-bottom: 10px;
+    text-align: left;
+}
+
+main .container8{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+    height: 70vh;
+    margin: 0 auto;
+    padding: 120px 200px 0px 200px;
+    overflow: hidden;
+    background-color: #0d0d0d;
+    color: snow;
+}
+
+main .container8 .img{
+    padding-left: 180px;
+    padding-right: 20px;
+}
+
+main .container8 .img2{
+    padding-left: 130px;
+    padding-right: 70px;
+}
+
+main .container8 .img3{
+    padding-left: 50px;
+    padding-right: 150px;
+}
+
+main .container8 .img img,
+main .container8 .img2 img,
+main .container8 .img3 img{
+    width: 340px;
+    height: 400px;
+    transition: scale 0.4s ease-in-out;
+}
+
+main .container8 .img img:hover,
+main .container8 .img2 img:hover,
+main .container8 .img3 img:hover{
+    scale: 1.05;
+}
+
+
+footer{
+    width: 100%;
+    height: 15vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #080808;
+    font-family: InterSemi;
+    overflow: hidden;
+}
+
+footer .text{
+    padding-right: 20px;
+    
+}
+
+footer .text h2 a{
+    text-decoration: none;
+    color: white;
+    transition: color 0.35s linear;
+}
+
+footer .text h2 a:hover {
+    color: #1E90FF;
+}
+
+footer .text h2 {
+    font-family: Cat;
+    font-size: 65px;
+}
+
+footer .text h2 a .hightlights{
+    font-family: CatImage;
+    font-size: 56px;
+}
+
+footer .text2{
+    border-left: 2px solid white;
+    padding-left: 20px;
+}
+
+footer .text2 p{
+    color: white;
+    font-size: 20px;
+    padding-bottom: 5px;
+}

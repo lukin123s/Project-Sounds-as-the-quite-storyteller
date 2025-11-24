@@ -1,0 +1,879 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: Cat;
+    src: url(Fonts/CuteMeow-51Pra.otf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: CatImage;
+    src: url(Fonts/CatSilhouettes-mL3m.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: InterSemi;
+    src: url(Fonts/Inter_18pt-SemiBold.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Inter;
+    src: url(Fonts/Inter_18pt-Medium.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: Roboto;
+    src: url(Fonts/Roboto_SemiCondensed-Black.ttf);
+    font-weight: normal;
+    font-style: normal;
+}
+
+body{
+    font-family: Roboto;
+    background-color: azure;
+    overflow-x: hidden;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12vh;
+    background-color: transparent;
+    color: snow;
+    font-family: InterSemi;
+    opacity: 1;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    z-index: 1000;
+}
+
+/* Když chceš černé pozadí při scrollu, použij class="navScroll" */
+.navScroll {
+    background-color: #080808;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.navScroll.transparent {
+  background-color: rgba(0,0,0,0); /* nebo 'transparent' */
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+
+header h2 {
+    font-family: Cat;
+    font-size: 65px;
+    padding: 30px;
+}
+
+header h2 .hightlights{
+    font-family: CatImage;
+    font-size: 56px;
+}
+
+header h2 a {
+    text-decoration: none;
+    color: white;
+    transition: color 0.35s linear;
+}
+
+header h2 a:hover {
+    color: #1E90FF;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 5px 20px 0 20px;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+header nav ul li {
+    position: relative;
+}
+
+header nav ul li a {
+    font-size: 25px;
+    text-decoration: none;
+    color: white;
+    transition: color 0.45s ease-in-out;
+    padding: 5px;
+    display: block;
+}
+
+header nav ul li a:hover {
+    color: #1E90FF;
+}
+
+header nav ul li a.transparentName:hover {
+    color: #1E90FF;
+}
+
+/* Submenu */
+header nav ul li ul.subMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: auto;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    background-color: #0d0d0d;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.9s linear;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+header nav ul li ul.subMenu.transparent2 {
+  background-color: rgba(0,0,0,0); 
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  border: 3px solid white;
+}
+
+header nav ul li:hover ul.subMenu {
+    visibility: visible;
+    opacity: 1;
+}
+
+header nav ul li ul.subMenu li a {
+    display: block;
+    padding: 1px 15px;
+    line-height: 1.4;     
+    text-decoration: none;
+    color: white;
+}
+
+header nav ul li ul.subMenu li:first-of-type a{
+    padding-top: 10px;
+}
+
+header nav ul li ul.subMenu li:last-of-type a{
+    padding-bottom: 10px;
+}
+
+header nav ul li ul.subMenu li a:hover {
+    color: #1E90FF;
+}
+
+main .container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url("Img/IMG_0333.png");
+    background-position: top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    z-index: 0;
+    animation: slideBgImage 21s infinite alternate;
+
+}
+
+@keyframes slideBgImage {
+    0% {
+        background-position: top;
+    }
+    100% {
+        background-position: bottom;
+    }
+}
+
+main .container::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgb(0, 0, 0, 0.45);
+    background-position: center;
+    background-size: cover;
+    z-index: 1;
+}
+
+main .container h1{
+    font-family: InterSemi;
+    color: snow;
+    font-size: 90px;
+    padding-left: 50px;
+    padding-right: 650px;
+    padding-bottom: 30px;
+    z-index: 2;
+}
+
+main .container a{
+    display: inline-block;      
+    padding: 20px;               
+    border: 3px solid snow;       
+    border-radius: 90%;           
+    text-align: center;           
+    font-size: 30px;
+    text-decoration: none;
+    margin-top: 600px;
+    margin-right: 15px;
+    z-index: 2;
+    transition: color 0.45s ease-in-out, border 0.45s ease-in-out;
+}
+
+main .container a:hover{
+    border: 3px solid #1E90FF;
+}
+
+main .containerZero {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #0d0d0d, #404040, #cccccc);
+    background-image: url("Img/16992.jpeg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 100px 150px;
+    transform-origin: center;
+    animation: fade-out linear, scaleEffect linear;
+    animation-timeline: view();
+    animation-range: exit;
+    overflow: hidden;
+    z-index: 0;
+}
+
+@keyframes scaleEffect {
+    100% {
+        scale: 1.9;
+    }
+}
+
+main .containerZero::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgb(0, 0, 0, 0.6);
+    background-position: center;
+    background-size: cover;
+    z-index: 1;
+}
+
+main .containerZero .question{
+    padding-bottom: 20px;
+    z-index: 2;
+}
+
+main .containerZero .question h1{
+    font-size: 60px;
+    font-family: InterSemi;
+    color: snow;
+    font-size: 50px;
+}
+
+main .containerZero .text,
+main .containerZero .text2,
+main .containerZero .text3 {
+    padding:5px 50px;
+    text-align: center;
+    z-index: 2;
+}
+
+main .containerZero .text h1,
+main .containerZero .text2 h1,
+main .containerZero .text3 h1 {
+    color: snow;
+    font-size: 35px;
+    margin: 0;
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+
+main .containerZero2 {
+    width: 100%;
+    height: 25vh;
+    transform-origin: center;
+    animation: fade-out linear both, scaleEffect linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 80%;
+    overflow: hidden;
+}
+
+/* Efekt zmenšující opacity */
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+/* Efekt přiblížení (volitelné, podle potřeby) */
+@keyframes scaleEffect {
+    to {
+        scale: 1.3;
+    }
+}
+
+
+main .container2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 200px);
+    height: 70vh;
+    margin: 0 auto;
+    padding: 50px;
+    overflow: hidden;
+    border-bottom: 2px solid black;
+}
+
+main .container2 .text{
+    padding-right: 30px;
+}
+
+main .container2 .text a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.35s linear;
+}
+
+main .container2 .text a:hover{
+    color: #1E90FF;
+}
+
+main .container2 .text a h1{
+    font-size: 50px;
+    padding-bottom: 10px;
+    font-family: InterSemi;
+}
+
+main .container2 .text p{
+    font-size: 22px;
+}
+
+main .container2 .img img{
+    width: 550px;
+    height: 350px;
+    box-shadow: 4px 4px 8px rgb(0, 0, 0, 0.65);
+}
+
+main .container3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 200px);
+    height: 70vh;
+    margin: 0 auto;
+    padding: 50px;
+    overflow: hidden;
+    border-bottom: 2px solid black;
+}
+
+main .container3 .text{
+    padding-left: 30px;
+}
+
+main .container3 .text a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.35s linear;
+}
+
+main .container3 .text a:hover{
+    color: #1E90FF;
+}
+
+main .container3 .text a h1{
+    font-size: 50px;
+    margin-bottom: 10px;
+    font-family: InterSemi;
+}
+
+main .container3 .text p{
+    font-size: 22px;
+}
+
+main .container3 .img img{
+    width: 550px;
+    height: 350px;
+    box-shadow: -4px 4px 8px rgb(0, 0, 0, 0.65);
+}
+
+main .container4{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(100% - 200px);
+    height: 70vh;
+    margin: 0 auto;
+    padding: 50px;
+    overflow: hidden;
+    border-bottom: none;
+}
+
+main .container4 .text{
+    padding-right: 30px;
+}
+
+main .container4 .text a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.35s linear;
+}
+
+main .container4 .text a:hover{
+    color: #1E90FF;
+}
+
+main .container4 .text a h1{
+    font-size: 50px;
+    margin-bottom: 10px;
+    font-family: InterSemi;
+}
+
+main .container4 .text p{
+    font-size: 22px;
+}
+
+main .container4 .img img{
+    width: 550px;
+    height: 350px;
+    box-shadow: 4px 4px 8px rgb(0, 0, 0, 0.65);
+}
+
+main .container5{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-image: url(Img/IMG_0330.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment:fixed ;
+    padding: 0px 150px;
+    z-index: 0;
+}
+
+main .container5::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgb(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+main .container5 h1{
+    font-size: 80px;
+    color: snow;
+    z-index: 2;
+}
+
+main .container5 h2{
+    font-size: 40px;
+    color: snow;
+    padding-left: 600px;
+    z-index: 2;
+}
+
+main .container7{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    margin: 0 auto;
+    padding: 200px;
+    overflow: hidden;
+    background-color: azure;
+}
+
+main .container7 .text{
+    padding-right: 30px;
+}
+
+main .container7 .text a{
+    text-decoration: none;
+    color: black;
+    transition: color 0.35s linear;
+}
+
+main .container7 .text a:hover{
+    color: #1E90FF;
+}
+
+main .container7 .text a h2{
+    font-family: InterSemi;
+    font-size: 50px;
+    padding-bottom: 5px;
+}
+
+main .container7 .text p{
+    font-size: 22px;
+    padding-right: 30px;
+}
+
+main .container7 .img img{
+    width: 550px;
+    height: 350px;
+    box-shadow: 4px 4px 8px rgb(0, 0, 0, 0.65);
+    border-radius: 1%;
+}
+
+main .container10{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 15vh;
+    background-color: #0d0d0d;
+}
+
+main .container10 h1{
+    font-family: InterSemi;
+    color: snow;
+    font-size: 50px;
+}
+
+main .container8{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    width: 100%;
+    height: 90vh;
+    margin: 0 auto;
+    padding: 100px 200px 50px 200px;
+    overflow: hidden;
+    background: #0d0d0d;
+}
+
+main .container8 .img{
+    padding-left: 100px;
+    padding-right: 20px;
+    padding-bottom: 30px;
+}
+
+main .container8 .img2{
+    padding-left: 50px;
+    padding-right: 50px;
+    padding-bottom: 80px;
+}
+
+main .container8 .img3{
+    padding-left: 20px;
+    padding-right: 150px;
+    padding-bottom: 30px;
+}
+
+main .container8 .img img,
+main .container8 .img2 img,
+main .container8 .img3 img{
+    width: 400px;
+    height: 550px;
+    transition: scale 0.6s ease-in-out;
+}
+
+main .container8 .img img:hover,
+main .container8 .img2 img:hover,
+main .container8 .img3 img:hover{
+    scale: 1.05;
+}
+
+footer{
+    width: 100%;
+    height: 15vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #080808;
+    font-family: InterSemi;
+    overflow: hidden;
+}
+
+footer .text{
+    padding-right: 20px;
+    
+}
+
+footer .text h2 a{
+    text-decoration: none;
+    color: white;
+    transition: color 0.35s linear;
+}
+
+footer .text h2 a:hover {
+    color: #1E90FF;
+}
+
+footer .text h2 {
+    font-family: Cat;
+    font-size: 65px;
+}
+
+footer .text h2 a .hightlights{
+    font-family: CatImage;
+    font-size: 56px;
+}
+
+footer .text2{
+    border-left: 2px solid white;
+    padding-left: 20px;
+}
+
+footer .text2 p{
+    color: white;
+    font-size: 20px;
+    padding-bottom: 5px;
+}
+
+/* Tablety */
+@media (max-width: 1024px) {
+    main .container2,
+    main .container3,
+    main .container4 {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    main .container2 .img img,
+    main .container3 .img img,
+    main .container4 .img img {
+        width: 80%;
+        height: auto;
+    }
+
+    main .container7 {
+        padding: 50px 20px;
+        flex-direction: column;
+    }
+}
+
+/* Mobily */
+@media (max-width: 768px) {
+    header h2 {
+        font-size: 40px;
+        padding: 10px;
+    }
+
+    header nav ul li a {
+        font-size: 18px;
+    }
+
+    main .container h1 {
+        font-size: 40px;
+        padding: 20px;
+    }
+
+    main .container a {
+        margin-top: 400px;
+        font-size: 20px;
+        padding: 15px;
+    }
+
+    main .container2, 
+    main .container3, 
+    main .container4 {
+        padding: 20px;
+    }
+
+    main .container2 .img img,
+    main .container3 .img img,
+    main .container4 .img img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Mobily */
+@media screen and (max-width: 768px) {
+    /* Header */
+    header h2 {
+        font-size: 35px; /* menší písmo */
+        padding: 10px 20px;
+    }
+
+    header h2 .hightlights {
+        font-size: 30px;
+    }
+
+    header nav ul {
+        flex-direction: row; /* necháváme menu v řádku */
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    header nav ul li a {
+        font-size: 16px;
+        padding: 5px;
+    }
+
+    /* Hlavní banner */
+    main .container {
+        height: 100vh; /* víc prostoru pro scroll */
+    }
+
+    main .container h1 {
+        font-size: 12vw; /* dynamické zmenšení písma */
+        padding: 10px 5%;
+    }
+
+    main .container a {
+        margin-top: 45vh;
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    main .containerZero .question h1{
+    font-size: 60px;
+    font-family: InterSemi;
+    color: snow;
+    font-size: 50px;
+    }
+
+    main .containerZero{
+        padding:150px 0;
+    }
+
+    main .containerZero .text,
+    main .containerZero .text2,
+    main .containerZero .text3 {
+        padding:5px 50px;
+        text-align: center;
+        z-index: 2;
+    }
+
+    main .containerZero .text h1,
+    main .containerZero .text2 h1,
+    main .containerZero .text3 h1 {
+        color: snow;
+        font-size: 20px;
+        margin: 0;
+    }
+
+    /* Sekce 2,3,4 */
+    main .container2,
+    main .container3,
+    main .container4 {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        height: auto;
+        padding: 20px 0px;
+    }
+
+    main .container2 .img img,
+    main .container3 .img img,
+    main .container4 .img img {
+        width: 100%;
+        height: auto;
+    }
+
+    main .container2 .text,
+    main .container3 .text,
+    main .container4 .text {
+        padding: 10px 0;
+    }
+
+    main .container2 .text h1,
+    main .container3 .text h1,
+    main .container4 .text h1{
+        font-size: 20px;
+    }
+
+    /* Container7 */
+    main .container7 {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 10px;
+        height: auto;
+    }
+
+    main .container7 .text {
+        padding: 10px 0;
+    }
+
+    main .container7 .img img {
+        width: 90%;
+        height: auto;
+    }
+
+    /* Container8 */
+    main .container8 {
+        flex-direction: column;
+        padding: 20px 10px;
+        height: auto;
+    }
+
+    main .container8 .img,
+    main .container8 .img2,
+    main .container8 .img3 {
+        padding: 10px 0;
+        text-align: center;
+    }
+
+    main .container8 .img img,
+    main .container8 .img2 img,
+    main .container8 .img3 img {
+        width: 90%;
+        height: auto;
+    }
+
+    /* Footer */
+    footer {
+        flex-direction: column;
+        height: auto;
+        text-align: center;
+        padding: 10px 5%;
+    }
+
+    footer .text h2 {
+        font-size: 35px;
+    }
+
+    footer .text h2 .hightlights {
+        font-size: 30px;
+    }
+
+    footer .text2 p {
+        font-size: 16px;
+    }
+}
